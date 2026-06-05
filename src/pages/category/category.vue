@@ -24,9 +24,9 @@
       </scroll-view>
 
       <!-- 右侧内容 -->
-      <scroll-view class="content" scroll-y :scroll-into-view="scrollTarget">
+      <scroll-view class="content" scroll-y :scroll-into-view="scrollTarget" scroll-with-animation>
         <view
-          v-for="group in displayGroups"
+          v-for="group in allGroups"
           :id="'group-' + group.id"
           :key="group.id"
           class="group"
@@ -143,11 +143,6 @@ const allGroups = [
     ],
   },
 ]
-
-const displayGroups = computed(() => {
-  const cat = categories[activeIndex.value]
-  return allGroups.filter((g) => g.name === cat.name)
-})
 
 const scrollTarget = computed(() => {
   const cat = categories[activeIndex.value]
